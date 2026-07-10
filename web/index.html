@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>Saray Kumarhanesi</title>
+<meta name="description" content="Osmanlı temalı sanal kumarhane: rulet, slot, yirmi bir, zar, kağıt ve define avı." />
+<meta name="theme-color" content="#4a0d16" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Saray Kumarhanesi" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="toast-layer" aria-live="polite"></div>
+<canvas id="fx-canvas"></canvas>
+
+<header class="topbar">
+  <button class="icon-btn" id="btn-home" aria-label="Ana Menü">🏛️</button>
+  <div class="wallet-pill" id="btn-wallet">
+    <span class="coin">🪙</span>
+    <span id="balance-display">0</span>
+  </div>
+  <button class="icon-btn" id="btn-shop" aria-label="Dükkan">🏺</button>
+</header>
+
+<main id="app">
+
+  <!-- MENU SCREEN -->
+  <section class="screen" data-screen="menu">
+    <div class="ornament-top"></div>
+    <h1 class="palace-title">Saray Kumarhanesi</h1>
+    <p class="subtitle" id="player-title-line">Hoş geldin, <span id="player-title">Yolcu</span></p>
+
+    <div class="game-grid">
+      <button class="game-tile" data-game="roulette">
+        <span class="tile-emoji">🎡</span>
+        <span class="tile-name">Sultan Ruleti</span>
+      </button>
+      <button class="game-tile" data-game="slot">
+        <span class="tile-emoji">🎰</span>
+        <span class="tile-name">Hazine Makinesi</span>
+      </button>
+      <button class="game-tile" data-game="blackjack">
+        <span class="tile-emoji">🃏</span>
+        <span class="tile-name">Yirmi Bir</span>
+      </button>
+      <button class="game-tile" data-game="dice">
+        <span class="tile-emoji">🎲</span>
+        <span class="tile-name">Sultan Zarı</span>
+      </button>
+      <button class="game-tile" data-game="hilo">
+        <span class="tile-emoji">🀄</span>
+        <span class="tile-name">Kervan Kağıdı</span>
+      </button>
+      <button class="game-tile" data-game="mines">
+        <span class="tile-emoji">💎</span>
+        <span class="tile-name">Define Avı</span>
+      </button>
+    </div>
+
+    <div class="menu-actions">
+      <button class="ottoman-btn secondary" id="btn-open-wallet">🏦 Hazine ve Kredi</button>
+      <button class="ottoman-btn secondary" id="btn-open-shop-2">🏺 Dükkan</button>
+    </div>
+    <div class="ornament-bottom"></div>
+  </section>
+
+  <!-- WALLET SCREEN -->
+  <section class="screen" data-screen="wallet">
+    <button class="back-btn" data-back="menu">← Menü</button>
+    <h2 class="screen-title">Hazine ve Kredi</h2>
+
+    <div class="wallet-cards">
+      <div class="wallet-card">
+        <div class="wallet-card-label">Kesenizdeki Kredi</div>
+        <div class="wallet-card-value" id="wallet-balance">0</div>
+      </div>
+      <div class="wallet-card">
+        <div class="wallet-card-label">Banka (Güvende)</div>
+        <div class="wallet-card-value" id="wallet-bank">0</div>
+      </div>
+    </div>
+
+    <div class="wallet-actions">
+      <button class="ottoman-btn" id="btn-claim-vault">💰 Kasadan Kredi Çek</button>
+      <div class="vault-cooldown" id="vault-cooldown"></div>
+
+      <div class="transfer-row">
+        <input type="number" id="transfer-amount" placeholder="Miktar" min="1" />
+        <button class="ottoman-btn secondary" id="btn-deposit-bank">Bankaya Yatır</button>
+        <button class="ottoman-btn secondary" id="btn-withdraw-bank">Bankadan Çek</button>
+      </div>
+    </div>
+
+    <h3 class="section-subtitle">Son İşlemler</h3>
+    <ul class="history-list" id="history-list"></ul>
+  </section>
+
+  <!-- SHOP SCREEN -->
+  <section class="screen" data-screen="shop">
+    <button class="back-btn" data-back="menu">← Menü</button>
+    <h2 class="screen-title">Kapalıçarşı</h2>
+    <p class="subtitle">Kredinle saraya yakışır eşyalar edin.</p>
+    <div class="shop-grid" id="shop-grid"></div>
+  </section>
+
+  <!-- GAME SCREENS (content injected per game) -->
+  <section class="screen game-screen" data-screen="roulette"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-roulette"></div></section>
+  <section class="screen game-screen" data-screen="slot"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-slot"></div></section>
+  <section class="screen game-screen" data-screen="blackjack"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-blackjack"></div></section>
+  <section class="screen game-screen" data-screen="dice"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-dice"></div></section>
+  <section class="screen game-screen" data-screen="hilo"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-hilo"></div></section>
+  <section class="screen game-screen" data-screen="mines"><button class="back-btn" data-back="menu">← Menü</button><div class="game-mount" id="mount-mines"></div></section>
+
+</main>
+
+<script src="js/state.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/games/roulette.js"></script>
+<script src="js/games/slot.js"></script>
+<script src="js/games/blackjack.js"></script>
+<script src="js/games/dice.js"></script>
+<script src="js/games/hilo.js"></script>
+<script src="js/games/mines.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
